@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --bg-elev: #0a0a0a;
+  --bg-elev-2: #131313;
+  --grid: #1a1a1a;
+  --fg: #e8e8e8;
+  --fg-dim: #8a8a8a;
+  --fg-faint: #555555;
+  --accent: #00ff41;
+  --accent-dim: #00aa2b;
+  --risk-low: #00ff41;
+  --risk-mid: #ffb800;
+  --risk-high: #ff3b3b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-elev-2: var(--bg-elev-2);
+  --color-grid: var(--grid);
+  --color-fg: var(--fg);
+  --color-fg-dim: var(--fg-dim);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-risk-low: var(--risk-low);
+  --color-risk-mid: var(--risk-mid);
+  --color-risk-high: var(--risk-high);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-inter);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono,
+input,
+button,
+.tabular {
+  font-family: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Subtle CRT-ish scanline overlay; opt-in via .crt */
+.crt::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 50;
+}
+
+.terminal-glow {
+  text-shadow: 0 0 4px rgba(0, 255, 65, 0.35);
+}
+
+.panel {
+  border: 1px solid var(--grid);
+  background: var(--bg-elev);
+}
+
+.panel-elev {
+  border: 1px solid var(--grid);
+  background: var(--bg-elev-2);
+}
+
+.divider {
+  border-top: 1px solid var(--grid);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Hide number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Radar chart axis labels — recharts polar text */
+.recharts-polar-angle-axis-tick-value {
+  fill: var(--fg-dim) !important;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.recharts-polar-radius-axis-tick text,
+.recharts-polar-grid-angle line,
+.recharts-polar-grid-concentric circle,
+.recharts-polar-grid-concentric polygon {
+  stroke: var(--grid) !important;
+  fill: var(--fg-faint) !important;
+}
+
+.recharts-polar-radius-axis-tick text {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+}
